@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_build_test_tree" model="ir.ui.view">
+        <field name="name">build.test.tree</field>
+        <field name="model">build.test</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_build_test_form" model="ir.ui.view">
+        <field name="name">build.test.form</field>
+        <field name="model">build.test</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_build_test" model="ir.actions.act_window">
+        <field name="name">Build Test</field>
+        <field name="res_model">build.test</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_build_test_root" name="Build Test"/>
+    <menuitem id="menu_build_test" name="Records" parent="menu_build_test_root" action="action_build_test"/>
+</odoo>
